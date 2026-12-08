@@ -4852,22 +4852,7 @@ function cov2ap(options = {}) {
   function determineLocale(req) {
     let locale;
     try {
-      // CDS 9
       locale = cds.i18n.locale && cds.i18n.locale.header && cds.i18n.locale.header(req);
-      // CDS <= 8
-      if (!locale) {
-        // eslint-disable-next-line n/no-missing-require
-        locale = require("@sap/cds/lib/req/locale")(req);
-      }
-    } catch {
-      // Fallback
-    }
-    try {
-      // CDS 3
-      if (!locale) {
-        // eslint-disable-next-line n/no-missing-require
-        locale = require("@sap/cds-runtime/lib/cds-services/adapter/utils/locale")({ req });
-      }
     } catch {
       // Fallback
     }
