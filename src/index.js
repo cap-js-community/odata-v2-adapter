@@ -428,7 +428,7 @@ function cov2ap(options = {}) {
                 },
               },
             };
-            req.tenant = jwtBody.zid;
+            req.tenant = jwtBody.zid || jwtBody.app_tid;
             req.authInfo ??= req.user.authInfo;
             break;
         }
@@ -3413,28 +3413,42 @@ function cov2ap(options = {}) {
       }
       return body;
     }
-    if (body.error) {
-      if (body.error.message) {
-        body.error.message = {
-          lang: headers["content-language"] || "en",
-          value: body.error.message,
-        };
-      }
-      body.error = convertMessage(body.error, definition, req);
-      body.error.innererror = body.error.innererror || {};
-      body.error.innererror.errordetails = body.error.innererror.errordetails || [];
-      body.error.innererror.errordetails.push(...(body.error.details || []));
-      delete body.error.details;
-      if (body.error.innererror.errordetails.length === 0) {
-        const singleDetailError = Object.assign({}, body.error);
-        delete singleDetailError.innererror;
-        delete singleDetailError.details;
+    if (typeof body === "object") {
+      if (body.error) {
+        if (typeof body.error !== "object") {
+          body.error = { message: `${body.error}` };
+        }
+        if (body.error.message) {
+          body.error.message = {
+            lang: determineLocale(req),
+            value: body.error.message,
+          };
+        }
+        body.error = convertMessage(body.error, definition, req);
+        const innerErrorText =
+          body.error.innererror && typeof body.error.innererror !== "object" ? `${body.error.innererror}` : undefined;
+        if (!body.error.innererror || typeof body.error.innererror !== "object") {
+          body.error.innererror = {};
+        }
+        body.error.innererror.errordetails = body.error.innererror.errordetails || [];
+        if (innerErrorText) {
+          body.error.innererror.errordetails.push({
+            message: {
+              lang: determineLocale(req),
+              value: innerErrorText,
+            },
+            severity: "error",
+          });
+        }
+        body.error.innererror.errordetails.push(...(body.error.details || []));
+        delete body.error.details;
         if (body.error.innererror.errordetails.length === 0) {
+          const singleDetailError = Object.assign({}, body.error);
+          delete singleDetailError.innererror;
+          delete singleDetailError.details;
           body.error.innererror.errordetails.push(singleDetailError);
         }
       }
-    }
-    if (typeof body === "object") {
       if (req.context.serviceResponseAsXML) {
         body = convertResponseBodyToXML(body, req);
         headers["content-type"] = "application/atom+xml;charset=utf-8";

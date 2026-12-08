@@ -16,12 +16,20 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Drop Node 18 and Node 20 support. Minimum is Node 22
 - Replace `node-fetch` by Node native `fetch`
 
-## Version 1.16.2 - 2026-10-xx
+## Version 1.16.3 - 2026-11-16
+
+### Fixed
+
+- Safeguard body access for error responses
+- Safeguard error response body has a non-object `innererror`
+
+## Version 1.16.2 - 2026-10-22
 
 ### Fixed
 
 - Reduce invalid (sub-)definition log level to info
 - Multiple protocol annotations like `@rest @odata` are now handled correctly.
+- Resolve tenant from `app_tid` , if `zid` is missing in JWT token
 
 ## Version 1.16.1 - 2026-08-04
 
