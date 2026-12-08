@@ -3,8 +3,8 @@
 const cds = require("@sap/cds");
 const supertest = require("supertest");
 
-const fetch = vi.fn();
-vi.stubGlobal("fetch", fetch);
+const undici = require("undici");
+const fetch = vi.spyOn(undici, "fetch");
 
 const util = require("../_env/util/request");
 
