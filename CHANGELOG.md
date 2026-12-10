@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 
 - Include latest version of `http-proxy-middleware` via ESM
+- Maintain peer dependency (CDS 10, Node 22)
 
 ### Removed
 
