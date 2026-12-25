@@ -17,6 +17,23 @@ describe("main", () => {
     request = supertest(cds.app.server);
   });
 
+  it.each(["*", "*;q=0.5", "123"])("GET $metadata with Accept-Language: %s", async (locale) => {
+    const defaultResponse = await util.callRead(request, "/odata/v2/main/$metadata", {
+      "accept-language": cds.env.i18n.default_language,
+    });
+    expect(defaultResponse.status).toBe(200);
+    expect(defaultResponse.text).toContain("<edmx:Edmx");
+
+    for (let i = 0; i < 2; i++) {
+      const response = await util.callRead(request, "/odata/v2/main/$metadata", {
+        "accept-language": locale,
+      });
+      expect(response.status).toBe(200);
+      expect(response.headers["content-type"]).toBe("application/xml");
+      expect(response.text).toBe(defaultResponse.text);
+    }
+  });
+
   it("GET $metadata", async () => {
     const response = await util.callRead(request, "/odata/v2/main/$metadata", {
       accept: "application/xml",

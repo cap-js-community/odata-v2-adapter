@@ -4863,7 +4863,7 @@ function cov2ap(options = {}) {
     let locale;
     try {
       // CDS 9
-      locale = cds.i18n.locale && cds.i18n.locale.header && cds.i18n.locale.header(req);
+      locale = cds.i18n.locale && cds.i18n.locale(req);
       // CDS <= 8
       if (!locale) {
         // eslint-disable-next-line n/no-missing-require
