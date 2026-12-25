@@ -4852,7 +4852,7 @@ function cov2ap(options = {}) {
   function determineLocale(req) {
     let locale;
     try {
-      locale = cds.i18n.locale && cds.i18n.locale.header && cds.i18n.locale.header(req);
+      locale = cds.i18n.locale && cds.i18n.locale(req);
     } catch {
       // Fallback
     }
