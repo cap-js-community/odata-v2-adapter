@@ -14,6 +14,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    environment: default
     strategy:
       matrix:
         node-version: [22, 24, 26]

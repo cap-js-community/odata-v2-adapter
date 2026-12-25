@@ -27,9 +27,7 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: npm
       - run: npm ci
-      - run: npm test
-        env:
-          HANA_DB_CREDENTIALS: ${{secrets.HANA_DB_CREDENTIALS}}
+      - run: npm run test:sqlite
 
   test-external:
     runs-on: ubuntu-latest
