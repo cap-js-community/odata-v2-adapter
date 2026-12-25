@@ -5,9 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-## Version 1.16.4 - 2026-12-25
 
-### Fixed
+## Version 1.17.0 - 2027-06-xx
+
+### Added
+
+- Include latest version of `http-proxy-middleware` via ESM
+- Maintain peer dependency (CDS 10, Node 22)
+
+### Removed
+
+- Drop Node 18 and Node 20 support. Minimum is Node 22
+- Replace `node-fetch` by Node native `fetch`
+
+## Version 1.16.4 - 2026-12-25
 
 - Fix `$metadata` requests with `Accept-Language: *`
 
