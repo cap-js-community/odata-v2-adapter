@@ -77,7 +77,7 @@
     "@sap/cds-dk": "^10.2.2",
     "@types/express": "^5.0.6",
     "@vitest/coverage-v8": "^5.1.2",
-    "@vitest/eslint-plugin": "^1.6.28",
+    "@vitest/eslint-plugin": "^1.6.29",
     "compression": "^1.8.2",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
